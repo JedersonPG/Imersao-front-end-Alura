@@ -1,0 +1,389 @@
+/* =====================================
+   ESTILO NETFLIX - SELETOR DE PERFIS
+   ===================================== 
+   
+   Este arquivo CSS cria uma interface inspirada na Netflix
+   com animações suaves, design responsivo e efeitos interativos.
+   
+   ESTRUTURA:
+   1. Variáveis de cores
+   2. Reset e estilos globais
+   3. Componentes principais (main, header, perfis)
+   4. Animações
+   5. Media queries para responsividade
+   
+   ===================================== */
+
+/* ===== Variáveis de Cores Netflix ===== */
+/* As variáveis CSS armazenam valores que podem ser reutilizados em todo o arquivo */
+:root {
+    /* Dark Mode (padrão) */
+    /* Cor preta principal do fundo */
+    --netflix-preto: #141414;
+    /* Cinza escuro para variações */
+    --netflix-cinza-escuro: #221f1f;
+    /* Vermelho vibrante da Netflix */
+    --netflix-vermelho: #f1020e;
+    /* Cinza para textos secundários */
+    --netflix-cinza-texto: #808080;
+    /* Branco para textos principais */
+    --netflix-branco: #ffffff;
+    /* Sombra do perfil */
+    --box-shadow-color: rgba(0, 0, 0, 0.5);
+    --box-shadow-hover: rgba(255, 255, 255, 0.4);
+    --figcaption-bg: rgba(0, 0, 0, 0.9);
+}
+
+/* Light Mode */
+html[data-theme="light"] {
+    --netflix-preto: #f5f5f5;
+    --netflix-cinza-escuro: #e8e8e8;
+    --netflix-vermelho: #e50914;
+    --netflix-cinza-texto: #666666;
+    --netflix-branco: #1a1a1a;
+    --box-shadow-color: rgba(0, 0, 0, 0.1);
+    --box-shadow-hover: rgba(229, 9, 20, 0.3);
+    --figcaption-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* ===== Reset e Estilos Globais ===== */
+/* Remove margem e padding padrão de todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+    /* box-sizing define como o width/height são calculados (incluindo border e padding) */
+    box-sizing: border-box;
+}
+
+/* Scroll suave ao navegar entre seções */
+html {
+    scroll-behavior: smooth;
+    /* Tamanho base de font para cálculos rem responsivos */
+    font-size: 16px;
+    /* Transição suave entre temas */
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Estilos do corpo da página */
+body {
+    /* Cor de fundo preta da Netflix */
+    background: var(--netflix-preto);
+    /* Cor do texto em branco */
+    color: var(--netflix-branco);
+    /* Fonte moderna e limpa */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Altura mínima de 100% da viewport */
+    min-height: 100vh;
+    /* Flexbox para centralizar conteúdo */
+    display: flex;
+    align-items: center; /* Alinha verticalmente no centro */
+    justify-content: center; /* Alinha horizontalmente no centro */
+    /* Espaçamento interno responsivo */
+    padding: clamp(1rem, 5vw, 2rem);
+    /* Transição suave */
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ===== Main ===== */
+/* Container principal que limita a largura máxima do conteúdo */
+main {
+    width: 100%; /* Ocupa toda a largura disponível */
+    max-width: 1200px; /* Mas nunca ultrapassa 1200px */
+}
+
+/* ===== Header ===== */
+/* Cabeçalho com o título centralizado */
+header {
+    text-align: center; /* Centraliza o texto */
+    margin-bottom: clamp(2rem, 8vw, 4rem); /* Espaço responsivo abaixo do header */
+    width: 100%;
+}
+
+/* Título principal */
+h1 {
+    /* Tamanho responsivo entre 1.75rem (mobile) e 3.5rem (desktop) */
+    font-size: clamp(1.75rem, 8vw, 3.5rem);
+    font-weight: 700; /* Peso da fonte bem bold */
+    letter-spacing: clamp(0.5px, 1vw, 2px); /* Espaço entre letras responsivo */
+    /* Gradiente do vermelho Netflix para rosa */
+    background: linear-gradient(135deg, var(--netflix-vermelho), #fd5454);
+    /* Faz o gradiente aparecer no texto (webkit para navegadores antigos) */
+    -webkit-background-clip: text;
+    /* Deixa o texto transparente para mostrar o gradiente */
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* Sombra leve no texto para profundidade */
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    /* Animação de entrada suave */
+    animation: fadeInDown 0.8s ease-in-out;
+}
+
+/* ===== Seção de Perfis ===== */
+/* Container que engloba todos os perfis */
+.profiles {
+    width: 100%; /* Ocupa toda a largura */
+}
+
+/* Lista dos perfis em Grid responsivo */
+.profiles ul {
+    list-style: none; /* Remove os pontos da lista */
+    display: grid; /* Grid layout para distribuir os itens */
+    /* auto-fit faz as colunas se adaptarem; minmax garante largura mínima */
+    grid-template-columns: repeat(auto-fit, minmax(clamp(120px, 25vw, 200px), 1fr));
+    gap: clamp(0.5rem, vw, 2rem); /* Espaço responsivo entre perfis */
+    justify-items: center; /* Centraliza os itens horizontalmente */
+    padding: 0 clamp(0.5rem, 2vw, 1rem);
+}
+
+/* Cada item da lista (perfil individual) */
+.profiles li {
+    width: 100%; /* Ocupa largura total do grid item */
+    max-width: clamp(140px, 28vw, 280px); /* Responde ao tamanho da tela */
+}
+
+/* ===== Card do Perfil ===== */
+/* Container do perfil com interatividade */
+.profile {
+    cursor: pointer; /* Muda o cursor para indicar que é clicável */
+    /* Transição suave em todas as propriedades */
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Escala padrão sem zoom */
+    transform: scale(1);
+}
+
+/* Efeito ao passar o mouse */
+.profile:hover {
+    /* Aumenta o tamanho em 15% ao passar o mouse */
+    transform: scale(1.15);
+}
+
+/* Efeito ao clicar */
+.profile:active {
+    /* Reduz o tamanho para 98% para efeito de press */
+    transform: scale(0.98);
+}
+
+/* Figura/imagem do perfil */
+figure {
+    position: relative; /* Permite posicionar filhos em relação a este */
+    overflow: hidden; /* Esconde conteúdo que sai do border-radius */
+    border-radius: 50%; /* Faz a imagem ficar redonda */
+    /* Imagens proporcionais: desktop 160px, tablet/mobile escalável com tela */
+    width: clamp(80px, 22vw, 160px);
+    aspect-ratio: 1 / 1; /* Mantém proporção quadrada */
+    /* Sombra para dar profundidade ao perfil */
+    box-shadow: 0 8px 16px var(--box-shadow-color);
+    /* Transição suave da sombra */
+    transition: box-shadow 0.3s ease;
+}
+
+/* Sombra branca ao passar o mouse */
+.profile:hover figure {
+    /* Sombra mais intensa e com cor branca */
+    box-shadow: 0 12px 24px var(--box-shadow-hover);
+}
+
+/* Imagem dentro da figura */
+figure img {
+    width: 100%; /* Ocupa toda a figura */
+    height: 100%; /* Ocupa toda a altura */
+    /* object-fit faz a imagem preencher sem distorcer */
+    object-fit: cover;
+    display: block; /* Remove espaço extra embaixo */
+    /* Transição suave no brilho */
+    transition: filter 0.3s ease;
+}
+
+/* Aumento de brilho ao passar o mouse */
+.profile:hover figure img {
+    /* Aumenta o brilho em 20% */
+    filter: brightness(1.2);
+}
+
+/* Legenda do perfil (nome) */
+figcaption {
+    position: absolute; /* Posición relativo ao figure */
+    bottom: 0; /* Fixa na parte de baixo */
+    left: 0; /* Alinha à esquerda */
+    right: 0; /* Alinha à direita (ocupa largura toda) */
+    /* Gradiente transparente para melhor legibilidade do texto */
+    background: linear-gradient(to top, var(--figcaption-bg), transparent);
+    padding: clamp(1rem, 3vw, 2rem) clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 2vw, 1rem); /* Espaçamento responsivo */
+    font-size: clamp(0.875rem, 2vw, 1.1rem); /* Tamanho responsivo */
+    font-weight: 600; /* Fonte mais forte */
+    color: var(--netflix-branco); /* Texto branco */
+    text-align: center; /* Centraliza o texto */
+    opacity: 0; /* Invisível por padrão */
+    transform: translateY(20px); /* Começa 20px mais abaixo */
+    transition: all 0.3s ease; /* Transição suave */
+}
+
+/* Caption visível ao passar o mouse */
+.profile:hover figcaption {
+    opacity: 1; /* Fica visível */
+    transform: translateY(0); /* Sobe para a posição correta */
+}
+
+/* ===== Animações ===== */
+
+/* ===== THEME TOGGLE ===== */
+/* Botão de alternância de tema minimalista */
+.theme-toggle {
+    position: fixed;
+    top: clamp(0.75rem, 3vw, 1.5rem);
+    right: clamp(0.75rem, 3vw, 1.5rem);
+    width: clamp(44px, 10vw, 50px);
+    height: clamp(44px, 10vw, 50px);
+    border: 2px solid var(--netflix-branco);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--netflix-branco);
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    z-index: 1000;
+}
+
+/* Efeito ao passar mouse */
+.theme-toggle:hover {
+    background: var(--netflix-branco);
+    color: var(--netflix-preto);
+    transform: scale(1.1);
+    border-color: var(--netflix-branco);
+}
+
+/* Efeito ao clicar */
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Ícone do toggle */
+.theme-toggle-icon {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.theme-toggle:hover .theme-toggle-icon {
+    transform: rotate(20deg);
+}
+
+/* Animação de entrada do ícone */
+@keyframes iconPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Animação de entrada do título com fade e movimento */
+@keyframes fadeInDown {
+    from {
+        opacity: 0; /* Começa invisível */
+        transform: translateY(-30px); /* Começa 30px acima */
+    }
+    to {
+        opacity: 1; /* Fica visível */
+        transform: translateY(0); /* Volta para posição normal */
+    }
+}
+
+/* ===== Responsividade ===== */
+
+/* Telas Grandes (1200px+) - Desktops e Monitores */
+@media (min-width: 1200px) {
+    .profiles ul {
+        gap: -55rem; /* Perfis sobrepostos bem perto */
+    }
+
+    figure {
+        width: clamp(180px, 25vw, 250px); /* Um pouco maiores */
+    }
+}
+
+/* Telas Médias (768px a 1199px) - Tablets */
+@media (max-width: 1199px) and (min-width: 768px) {
+    h1 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+    }
+
+    .profiles ul {
+        gap: clamp(-0.2rem, -1vw, 0.3rem); /* Gap responsivo, próximos mas não tanto */
+        grid-template-columns: repeat(auto-fit, minmax(clamp(100px, 20vw, 180px), 1fr));
+    }
+
+    figure {
+        width: clamp(90px, 20vw, 150px); /* Proporcional à tela */
+    }
+}
+
+/* Telas Pequenas (480px a 767px) - Smartphones */
+@media (max-width: 767px) and (min-width: 480px) {
+    header {
+        margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    h1 {
+        font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    }
+
+    .profiles ul {
+        gap: clamp(0.1rem, 0.5vw, 0.6rem); /* Pequeno espaço */
+        grid-template-columns: repeat(auto-fit, minmax(clamp(70px, 18vw, 130px), 1fr));
+    }
+
+    figure {
+        width: clamp(100px, 25vw, 180px); /* Escalável com tela */
+    }
+}
+
+/* Telas Muito Pequenas (até 480px) - Smartphones pequenos */
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centraliza main */
+    }
+
+    header {
+        margin-bottom: clamp(1.2rem, 3.5vw, 1.8rem);
+        width: 100%;
+    }
+
+    h1 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        letter-spacing: clamp(0px, 0.5vw, 0.5px);
+    }
+
+    .profiles {
+        width: 100%;
+        display: flex;
+        justify-content: center; /* Centraliza a seção de perfis */
+    }
+
+    .profiles ul {
+        gap: clamp(1rem, 4vw, 1.5rem); /* Espaço maior entre linhas */
+        grid-template-columns: repeat(2, 1fr); /* Exatamente 2 colunas */
+        max-width: 300px; /* Limita largura para não expandir muito */
+        width: fit-content;
+    }
+
+    figure {
+        width: clamp(120px, 20vw, 100px); /* Muito proporcional ao tamanho */
+    }
+
+    figcaption {
+        font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+    }
+}
